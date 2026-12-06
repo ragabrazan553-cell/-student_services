@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Services Marketplace - Request Service</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <img src="images/logo.png" alt="Student Services Logo" width="80">
+        <h1>Submit Service Request</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="tutoring.html">Tutoring</a></li>
+                <li><a href="design.html">Design</a></li>
+                <li><a href="printing.html">Printing</a></li>
+                <li><a href="request.html">Request Service</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faqs.html">FAQs</a></li>
+                <li><a href="terms.html">Terms</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="container">
+        <h2>Service Request Form</h2>
+        
+        <!-- Form element with required name attributes -->
+        <form id="serviceForm" action="#" method="POST" onsubmit="return validateForm(event)">
+            <label for="studentName">Full Name:</label>
+            <input type="text" id="studentName" name="studentName" placeholder="Enter your full name">
+
+            <label for="studentEmail">University Email:</label>
+            <input type="email" id="studentEmail" name="studentEmail" placeholder="Enter your university email">
+
+            <label for="serviceType">Select Service Category:</label>
+            <select id="serviceType" name="serviceType">
+                <option value="">Choose category...</option>
+                <option value="tutoring">Academic Tutoring</option>
+                <option value="design">Graphic Design</option>
+                <option value="printing">Printing & Binding</option>
+            </select>
+
+            <label for="details">Request Details:</label>
+            <textarea id="details" name="details" rows="4" placeholder="Describe the specific requirements for your request"></textarea>
+
+            <button type="submit" class="btn">Submit Request</button>
+        </form>
+
+        <!-- Dynamic success message box -->
+        <div id="successMessage">
+            <p>✅ Your request has been submitted successfully! We will contact you shortly.</p>
+        </div>
+    </section>
+
+    <!-- JavaScript Form Validation Function -->
+    <script>
+        function validateForm(event) {
+            event.preventDefault(); // Prevent page refresh
+            
+            var name = document.getElementById('studentName').value;
+            var email = document.getElementById('studentEmail').value;
+            var type = document.getElementById('serviceType').value;
+            var details = document.getElementById('details').value;
+
+            // Form validation check
+            if (name === "" || email === "" || type === "" || details === "") {
+                alert("Please fill out all required fields before submitting!");
+                return false;
+            }
+
+            // Hide form and display success message
+            document.getElementById('serviceForm').style.display = 'none';
+            document.getElementById('successMessage').style.display = 'block';
+            return true;
+        }
+    </script>
+
+    <footer>
+        <p>&copy; 2026 Student Services Marketplace - Web Programming 1 Project</p>
+    </footer>
+
+</body>
+</html>

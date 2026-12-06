@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Services Marketplace - Services</title>
+    <link rel="icon" type="image/x-icon" href="images/favicon.ico">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <img src="images/logo.png" alt="Student Services Logo" width="80">
+        <h1>Student Services Marketplace</h1>
+        <nav>
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="tutoring.html">Tutoring</a></li>
+                <li><a href="design.html">Design</a></li>
+                <li><a href="printing.html">Printing</a></li>
+                <li><a href="request.html">Request Service</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="contact.html">Contact</a></li>
+                <li><a href="faqs.html">FAQs</a></li>
+                <li><a href="terms.html">Terms</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section class="container">
+        <h2>Available Student Services</h2>
+        
+        <!-- Search input field -->
+        <input type="text" id="searchInput" onkeyup="filterServices()" placeholder="Search services by title or category (e.g., Tutoring, Design, Printing)...">
+
+        <div id="servicesList">
+            <div class="service-card">
+                <h3>📚 Peer Tutoring & Course Review</h3>
+                <p>Private academic tutoring for IT and Mathematics courses provided by top-performing students.</p>
+                <a href="tutoring.html" class="btn">View Details</a>
+            </div>
+
+            <div class="service-card">
+                <h3>🎨 Graphic Design & Presentations</h3>
+                <p>Custom project posters, infographics, and professional PowerPoint pitch deck designs.</p>
+                <a href="design.html" class="btn">View Details</a>
+            </div>
+
+            <div class="service-card">
+                <h3>🖨️ Document Printing & Binding</h3>
+                <p>Fast and low-cost thesis printing, binding, and scanning delivered directly on campus.</p>
+                <a href="printing.html" class="btn">View Details</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lecture-style JavaScript search filter -->
+    <script>
+        function filterServices() {
+            var input = document.getElementById('searchInput').value.toLowerCase();
+            var cards = document.getElementsByClassName('service-card');
+
+            for (var i = 0; i < cards.length; i++) {
+                var text = cards[i].innerText.toLowerCase();
+                if (text.indexOf(input) > -1) {
+                    cards[i].style.display = "";
+                } else {
+                    cards[i].style.display = "none";
+                }
+            }
+        }
+    </script>
+
+    <footer>
+        <p>&copy; 2026 Student Services Marketplace - Web Programming 1 Project</p>
+    </footer>
+
+</body>
+</html>
